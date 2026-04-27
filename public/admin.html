@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoMarket Admin - Manage Listings</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">AutoMarket Admin</div>
+    <div class="nav-links">
+      <a href="#">Dashboard</a>
+      <a href="#" class="active">Manage Cars</a>
+      <a href="#">Users</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </div>
+    <a class="btn btn-primary" href="/home.html">Home</a>
+  </div>
+</header>
+
+<div class="container">
+
+ <!--<div class="admin-header">
+    <h1 class="admin-title">Manage Car Listings</h1>
+    <button class="btn btn-primary" onclick="location.reload()">Refresh</button>
+  </div>-->
+
+  <div id="success-alert" class="success-alert" style="display:none;"></div>
+
+  <div class="admin-panel">
+
+    <!-- ================= ADD CAR ================= -->
+    <div class="card">
+      <h2 class="card-title">Add New Car</h2>
+      <form id="add-car-form" enctype="multipart/form-data">
+        <div class="form-group">
+        <input type="text" name="title" placeholder="Car Title" required>
+        </div>
+        <div class="form-group">
+        <input type="text" name="brand" placeholder="Brand" required>
+        </div>
+        <div class="form-group">
+        <input type="text" name="model" placeholder="Model" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+          <input type="number" name="year" placeholder="Year" required>
+          </div>
+          <div class="form-group">
+          <input type="number" name="price" placeholder="Price ($)" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+          <input type="number" name="mileage" placeholder="Mileage (KM)" required>
+          </div>
+          <div class="form-group">
+          <select name="fuel_type" required>
+            <option value="">Fuel Type</option>
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>Electric</option>
+            <option>Hybrid</option>
+          </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+          <select name="transmission" required>
+            <option value="">Transmission</option>
+            <option>Automatic</option>
+            <option>Manual</option>
+          </select>
+          </div>
+          <div class="form-group">
+          <select name="car_condition" required>
+            <option value="">Condition</option>
+            <option>New</option>
+            <option>Used</option>
+          </select>
+          </div>
+        </div>
+        <div class="form-group">
+        <textarea name="description" placeholder="Description" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="car-image">Upload Car Image</label>
+        <input type="file" id="car-image" name="image" accept="image/*">
+        </div>
+
+        <div id="preview-container" class="preview-container" style="display:none;">
+          <img id="image-preview">
+        </div>
+        <div class="form-group">
+        <button type="submit" class="btn btn-primary">Add Car</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ================= LISTINGS ================= -->
+    <div class="card">
+
+      <div class="tabs">
+        <div class="tab active" data-tab="all">All</div>
+        <div class="tab" data-tab="active">Active</div>
+        <div class="tab" data-tab="pending">Pending</div>
+        <div class="tab" data-tab="sold">Sold</div>
+      </div>
+
+      <div id="all-tab" class="tab-content active">
+        <table class="table"><tbody id="car-listings"></tbody></table>
+      </div>
+
+      <div id="active-tab" class="tab-content">
+        <table class="table"><tbody id="active-listings"></tbody></table>
+      </div>
+
+      <div id="pending-tab" class="tab-content">
+        <table class="table"><tbody id="pending-listings"></tbody></table>
+      </div>
+
+      <div id="sold-tab" class="tab-content">
+        <table class="table"><tbody id="sold-listings"></tbody></table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= EDIT MODAL ================= -->
+<div class="modal" id="edit-modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+
+    <form id="edit-car-form">
+      <input type="hidden" id="edit-car-id">
+
+      <input id="edit-car-title" placeholder="Title" required>
+      <input id="edit-car-brand" placeholder="Brand" required>
+      <input id="edit-car-model" placeholder="Model" required>
+
+      <input id="edit-car-year" type="number" placeholder="Year" required>
+      <input id="edit-car-price" type="number" placeholder="Price" required>
+      <input id="edit-car-mileage" type="number" placeholder="Mileage" required>
+
+      <select id="edit-car-fuel">
+        <option>Petrol</option>
+        <option>Diesel</option>
+        <option>Electric</option>
+        <option>Hybrid</option>
+      </select>
+
+      <select id="edit-car-transmission">
+        <option>Automatic</option>
+        <option>Manual</option>
+      </select>
+
+      <select id="edit-car-condition">
+        <option>New</option>
+        <option>Used</option>
+      </select>
+
+      <textarea id="edit-car-description" placeholder="Description"></textarea>
+
+      <input type="file" id="edit-car-image">
+
+      <div id="edit-preview-container" class="preview-container" style="display:none;">
+        <img id="edit-image-preview">
+      </div>
+
+      <select id="edit-car-status">
+        <option value="active">Active</option>
+        <option value="pending">Pending</option>
+        <option value="sold">Sold</option>
+      </select>
+
+      <button type="submit" class="btn btn-primary">Update Car</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>
